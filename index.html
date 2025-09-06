@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore API Project Submission</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .deadline {
+            background: #e74c3c;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .instructions h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .task-title {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .points {
+            background: #3498db;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .upload-area:hover {
+            background: #f8f9fa;
+            border-color: #3498db;
+        }
+        
+        .upload-icon {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .github-section {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .github-input {
+            width: 80%;
+            max-width: 600px;
+            padding: 12px 20px;
+            margin: 20px auto;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submit-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+        
+        .submit-btn:hover {
+            background: #2980b9;
+        }
+        
+        .honor-code {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            background: #2c3e50;
+        }
+        
+        @media (max-width: 768px) {
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .github-input {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bookstore API Project Submission</h1>
+            <p>Peer-graded Assignment: Peer Review Assignment</p>
+            <div class="deadline">
+                <i class="far fa-clock"></i> Deadline: Sep 12, 11:59 PM IST
+            </div>
+        </header>
+        
+        <section class="instructions">
+            <h2>Assignment Instructions</h2>
+            <p>Please upload the required screenshots for each task as mentioned in the lab instructions. Ensure you have completed the hands-on lab portion of the project before submitting.</p>
+            <p>This project carries 30 points toward your final grade.</p>
+        </section>
+        
+        <div class="task-grid">
+            <!-- Task 1 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 1: Get Book List</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Get the book list available in the shop</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 1-getallbooks.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 2 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 2: Get Books by ISBN</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Get the books based on ISBN</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 2-getdetailsISBN.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 3 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 3: Books by Author</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Get all books by Author</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 3-getbooksbyauthor.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 4 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 4: Books by Title</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Get all books based on Title</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 4-getbooksbytitle.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 5 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 5: Get Book Review</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Get book Review</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 5-getbookreview.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 6 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 6: Register New User</div>
+                    <div class="points">3 Points</div>
+                </div>
+                <p>Register New user</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 6-register.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 7 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 7: Login</div>
+                    <div class="points">3 Points</div>
+                </div>
+                <p>Login as a Registered user</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 7-login.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 8 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 8: Add/Modify Review</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Add/Modify a book review</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 8-reviewadded.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 9 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 9: Delete Review</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Delete book review</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload: 9-deletereview.png</p>
+                </div>
+            </div>
+            
+            <!-- Task 10 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 10: Async Callback</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Get all books using async callback function</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload Code Screenshot</p>
+                </div>
+            </div>
+            
+            <!-- Task 11 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 11: Search by ISBN (Promises)</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Search by ISBN using Promises</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload Code Screenshot</p>
+                </div>
+            </div>
+            
+            <!-- Task 12 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 12: Search by Author</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Search by Author</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload Code Screenshot</p>
+                </div>
+            </div>
+            
+            <!-- Task 13 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-title">Task 13: Search by Title</div>
+                    <div class="points">2 Points</div>
+                </div>
+                <p>Search by Title</p>
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Upload Code Screenshot</p>
+                </div>
+            </div>
+        </div>
+        
+        <section class="github-section">
+            <h2>Task 14: GitHub Repository Submission</h2>
+            <p>Submit your project GitHub Link (2 Points)</p>
+            <input type="text" class="github-input" placeholder="https://github.com/yourusername/your-repo-name">
+            <button class="submit-btn">Submit Assignment</button>
+        </section>
+        
+        <div class="honor-code">
+            <p><i class="fas fa-exclamation-circle"></i> I understand that submitting work that isn't my own may result in permanent failure of this course or deactivation of my Coursera account.</p>
+        </div>
+        
+        <footer>
+            <p>Bookstore API Project &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript for interaction
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadAreas = document.querySelectorAll('.upload-area');
+            const submitBtn = document.querySelector('.submit-btn');
+            
+            // Add click effect to upload areas
+            uploadAreas.forEach(area => {
+                area.addEventListener('click', function() {
+                    this.style.background = '#e3f2fd';
+                    this.style.borderColor = '#3498db';
+                    
+                    // Reset after a short time
+                    setTimeout(() => {
+                        this.style.background = '';
+                        this.style.borderColor = '';
+                    }, 500);
+                });
+            });
+            
+            // Submit button effect
+            submitBtn.addEventListener('click', function() {
+                this.textContent = 'Submitting...';
+                this.style.background = '#2ecc71';
+                
+                // Simulate submission process
+                setTimeout(() => {
+                    this.textContent = 'Submitted Successfully!';
+                    alert('Assignment submitted successfully!');
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
